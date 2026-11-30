@@ -1886,6 +1886,7 @@ body:not(.is-editing) .documents-label ~ .case-stack .case-card.is-draft {
   padding: 20px 22px;
   border: 1px solid var(--border);
   min-height: 0;
+  scroll-margin-top: 96px;
 }
 
 .project-card--featured {
@@ -2564,7 +2565,7 @@ body.is-editing [data-reveal] {
   width: 100%;
   padding: 16px 20px;
   border: 1px solid var(--border-strong);
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--surface);
   color: var(--ink);
   text-align: left;
@@ -2630,13 +2631,13 @@ body.is-editing [data-reveal] {
   color: var(--accent);
 }
 
-/* Auto-Advancing Project & Portfolio Cover Carousel on Home */
+/* Auto-Advancing Project Banner Carousel on Home */
 .home-carousel {
   display: grid;
   gap: 12px;
   padding: 18px 18px 16px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 0;
   background: var(--surface);
   box-shadow: 0 10px 28px rgba(31, 36, 43, 0.05);
   min-width: 0;
@@ -2676,7 +2677,7 @@ body.is-editing [data-reveal] {
   height: 28px;
   padding: 0;
   border: 1px solid var(--border-strong);
-  border-radius: 7px;
+  border-radius: 0;
   background: var(--surface-2);
   color: var(--ink);
   font-size: 16px;
@@ -2694,7 +2695,7 @@ body.is-editing [data-reveal] {
 .home-carousel-viewport {
   position: relative;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 0;
 }
 
 .home-carousel-slide {
@@ -2718,16 +2719,17 @@ body.is-editing [data-reveal] {
 
 .home-carousel-media {
   position: relative;
-  aspect-ratio: 16 / 9.5;
-  border-radius: 11px;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
   overflow: hidden;
   border: 1px solid var(--border);
-  background: var(--surface-2);
+  background: #0d1117;
   display: grid;
   place-items: center;
 }
 
-.home-carousel-media img {
+.home-carousel-media img,
+.home-carousel-media video {
   display: block;
   width: 100%;
   height: 100%;
@@ -2735,7 +2737,8 @@ body.is-editing [data-reveal] {
   transition: transform 0.4s ease;
 }
 
-.home-carousel-card:hover .home-carousel-media img {
+.home-carousel-card:hover .home-carousel-media img,
+.home-carousel-card:hover .home-carousel-media video {
   transform: scale(1.02);
 }
 
@@ -2784,7 +2787,7 @@ body.is-editing [data-reveal] {
 .home-carousel-progress {
   height: 2px;
   margin-top: 12px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--surface-2);
   overflow: hidden;
 }
@@ -2809,7 +2812,7 @@ body.is-editing [data-reveal] {
   height: 7px;
   padding: 0;
   border: 0;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--border-strong);
   cursor: pointer;
   transition: width 0.2s ease, background 0.2s ease;

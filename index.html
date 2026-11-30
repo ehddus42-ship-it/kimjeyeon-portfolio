@@ -72,11 +72,11 @@
             </div>
           </div>
 
-          <aside class="home-carousel" data-home-carousel aria-label="프로젝트 및 포트폴리오 배너">
+          <aside class="home-carousel" data-home-carousel aria-label="프로젝트 배너">
             <div class="home-carousel-top">
-              <span class="home-carousel-label">프로젝트 · 포트폴리오</span>
+              <span class="home-carousel-label">프로젝트</span>
               <div class="home-carousel-controls">
-                <span class="home-carousel-count" data-carousel-count>01 / 03</span>
+                <span class="home-carousel-count" data-carousel-count>01 / 04</span>
                 <button type="button" class="home-carousel-btn" data-carousel-prev aria-label="이전 배너">‹</button>
                 <button type="button" class="home-carousel-btn" data-carousel-next aria-label="다음 배너">›</button>
               </div>
@@ -84,7 +84,7 @@
             <div class="home-carousel-viewport">
               <div class="home-carousel-track" data-carousel-track>
                 <article class="home-carousel-slide is-active" data-base-slide>
-                  <button type="button" class="home-carousel-card" data-carousel-target="resume">
+                  <button type="button" class="home-carousel-card" data-carousel-target="resume" data-project-anchor="zerogate-experience">
                     <div class="home-carousel-media">
                       <img src="assets/images/zerogate/gate-arcade.gif" alt="제로게이트: 헌터즈 아케이드 게이트 인게임 전투 장면" fetchpriority="high">
                     </div>
@@ -95,13 +95,24 @@
                   </button>
                 </article>
                 <article class="home-carousel-slide" data-base-slide hidden>
-                  <button type="button" class="home-carousel-card" data-carousel-target="resume">
+                  <button type="button" class="home-carousel-card" data-carousel-target="resume" data-project-anchor="symbion-experience">
                     <div class="home-carousel-media">
                       <img src="assets/images/symbion-gameplay.jpg" alt="심비온 변형된 드래곤 보스전 인게임 플레이 장면" loading="lazy">
                     </div>
                     <div class="home-carousel-meta">
                       <strong>심비온 (SYMBION)</strong>
                       <span>5인 팀 PD · 액션 플랫포머 (2026.07 — 09)</span>
+                    </div>
+                  </button>
+                </article>
+                <article class="home-carousel-slide" data-base-slide hidden>
+                  <button type="button" class="home-carousel-card" data-carousel-target="resume" data-project-anchor="deicide-experience">
+                    <div class="home-carousel-media">
+                      <video src="assets/videos/deicide-gameplay.mp4" poster="assets/images/deicide/gameplay.webp" muted loop playsinline preload="metadata" aria-label="Deicide Protocol 전투 플레이 영상"></video>
+                    </div>
+                    <div class="home-carousel-meta">
+                      <strong>Deicide Protocol</strong>
+                      <span>1인 프로젝트 · 턴제 로그라이크 덱빌딩 (2026.11 — 진행)</span>
                     </div>
                   </button>
                 </article>
@@ -198,7 +209,7 @@
               <div><h2 id="project-title" style="margin:0;" data-editor-bound="true" data-markdown="프로젝트 경험" contenteditable="false">프로젝트 경험</h2></div>
             </div>
             <div class="project-list">
-              <article class="project-card project-card--featured reorderable">
+              <article class="project-card project-card--featured reorderable" id="zerogate-experience">
                 <span class="project-number" data-editor-bound="true" data-markdown="01 / (2026.10—12) · 기업협약" contenteditable="false">01 / (2026.10—12) · 기업협약</span>
                 <h3 data-editor-bound="true" data-markdown="제로게이트: 헌터즈 · 쿼터뷰 로그라이트 액션 (Team Pirate Alliance) https://silsilkyw.itch.io/zerogate" contenteditable="false">제로게이트: 헌터즈 · 쿼터뷰 로그라이트 액션 (Team Pirate Alliance) https://silsilkyw.itch.io/zerogate</h3>
                 <p data-editor-bound="true" data-markdown="콘텐츠 기획 | 레벨 디자인 문서, 메인 퀘스트·스토리, 튜토리얼 설계
@@ -208,7 +219,7 @@ QA | CBT 세션별 KPI 로그 설계·집계, 버그 리포트 수정
 구현 | Claude Code를 활용해 기획 의도를 Unity에 직접 반영" contenteditable="false">콘텐츠 기획 | 레벨 디자인 문서, 메인 퀘스트·스토리, 튜토리얼 설계<br>데이터 | 던전·몹·캐릭터·증강·튜토리얼 데이터 테이블 작성<br>전투·밸런스 | 헌터 밸런스 패스, 보스 난이도 조정<br>QA | CBT 세션별 KPI 로그 설계·집계, 버그 리포트 수정<br>구현 | Claude Code를 활용해 기획 의도를 Unity에 직접 반영</p>
                 <div class="project-meta"><span data-editor-bound="true" data-markdown="기업협약" contenteditable="false">기업협약</span><span data-editor-bound="true" data-markdown="레벨 디자인" contenteditable="false">레벨 디자인</span><span data-editor-bound="true" data-markdown="CBT" contenteditable="false">CBT</span><span data-editor-bound="true" data-markdown="Unity · Claude Code" contenteditable="false">Unity · Claude Code</span></div>
               <button type="button" class="card-reorder-handle" aria-label="카드 순서 변경" title="누른 채 움직여 순서 변경">↕</button></article>
-              <article class="project-card project-card--symbion reorderable">
+              <article class="project-card project-card--symbion reorderable" id="symbion-experience">
                 <div class="project-copy">
                 <span class="project-number" data-editor-bound="true" data-markdown="02 / (2026.07—09)" contenteditable="false">02 / (2026.07—09)</span>
                 <h3 data-editor-bound="true" data-markdown="심비온 · 액션 플랫포머 https://mystia1.itch.io/symbion" contenteditable="false">심비온 · 액션 플랫포머 https://mystia1.itch.io/symbion</h3>
@@ -220,7 +231,7 @@ itch.io 지표 | 방문자 348 · 플레이 115 · 다운로드 21" contentedita
                 <div class="project-meta"><span data-editor-bound="true" data-markdown="5명" contenteditable="false">5명</span><span data-editor-bound="true" data-markdown="PD" contenteditable="false">PD</span><span data-editor-bound="true" data-markdown="보스 기획" contenteditable="false">보스 기획</span><span data-editor-bound="true" data-markdown="itch.io" contenteditable="false">itch.io</span></div>
                 </div>
               <button type="button" class="card-reorder-handle" aria-label="카드 순서 변경" title="누른 채 움직여 순서 변경">↕</button></article>
-              <article class="project-card reorderable">
+              <article class="project-card reorderable" id="deicide-experience">
                 <span class="project-number" data-editor-bound="true" data-markdown="03 / (2026.11—진행) · 1인 프로젝트" contenteditable="false">03 / (2026.11—진행) · 1인 프로젝트</span>
                 <h3 data-editor-bound="true" data-markdown="Deicide Protocol · 턴제 로그라이크 덱빌딩 웹게임 https://mystia1.itch.io/deicide-protocol" contenteditable="false">Deicide Protocol · 턴제 로그라이크 덱빌딩 웹게임 https://mystia1.itch.io/deicide-protocol</h3>
                 <p data-editor-bound="true" data-markdown="1인 개발 · 리소스 | 기획·구현 및 전체 리소스 제작, itch.io 웹 라이브 운영
