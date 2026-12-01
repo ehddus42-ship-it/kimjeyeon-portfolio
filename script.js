@@ -512,6 +512,7 @@
       }
 
       function activate(viewId, { updateHash = true, focus = true } = {}) {
+        if (viewId === 'cover-letter-long') viewId = 'cover-letter';
         if (viewId === 'home') {
           showCover(true, updateHash);
           return;
