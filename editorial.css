@@ -2473,10 +2473,10 @@ body.is-editing [data-reveal] {
 
 .landing-hero--clean {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(340px, 1.05fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(360px, 0.92fr);
   align-items: center;
-  gap: 52px;
-  max-width: 1080px;
+  gap: 44px;
+  max-width: 1140px;
   min-height: min(640px, calc(100svh - 180px));
   margin: 0 auto;
   padding: 44px 0 36px;
@@ -2486,7 +2486,7 @@ body.is-editing [data-reveal] {
   display: flex;
   align-items: center;
   gap: 24px;
-  margin-bottom: 22px;
+  margin-bottom: 28px;
 }
 
 .hero-portrait {
@@ -2500,8 +2500,8 @@ body.is-editing [data-reveal] {
 
 .hero-portrait img {
   display: block;
-  width: 135px;
-  height: 180px;
+  width: 150px;
+  height: 200px;
   border-radius: 10px;
   object-fit: cover;
   object-position: center 16%;
@@ -2509,11 +2509,14 @@ body.is-editing [data-reveal] {
 
 .hero-profile-titles {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .landing-hero--clean h1.hook-title {
-  margin: 0 0 18px;
-  font-size: clamp(32px, 3.6vw, 40px);
+  margin: 0 0 14px;
+  font-size: clamp(32px, 3.4vw, 39px);
   font-weight: 820;
   line-height: 1.18;
   letter-spacing: -0.04em;
@@ -2528,34 +2531,35 @@ body.is-editing [data-reveal] {
 }
 
 .hero-role-label {
-  margin: 0 0 5px;
-  font-size: 14.5px;
+  margin: 0 0 4px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--accent);
   letter-spacing: -0.01em;
 }
 
 .hero-name-line {
-  margin: 0;
-  font-size: clamp(26px, 2.9vw, 32px);
+  margin: 0 0 14px;
+  font-size: clamp(26px, 2.8vw, 31px);
   font-weight: 800;
-  line-height: 1.22;
+  line-height: 1.2;
   letter-spacing: -0.035em;
   color: var(--ink);
 }
 
 .landing-hero--clean .hero-description {
-  margin: 0 0 30px;
-  font-size: 15.5px;
-  line-height: 1.8;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.72;
+  letter-spacing: -0.02em;
   color: var(--graphite);
-  max-width: 480px;
+  word-break: keep-all;
 }
 
 .home-menu {
   display: grid;
   gap: 10px;
-  max-width: 440px;
+  max-width: 560px;
 }
 
 .home-menu-item {
@@ -2863,4 +2867,16 @@ body:has(#portfolio-grid .case-card) .portfolio-empty-note {
     padding: 28px 0 20px;
   }
   .home-menu { max-width: none; }
+}
+
+@media (max-width: 560px) {
+  .hero-profile-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .hero-portrait img {
+    width: 120px;
+    height: 160px;
+  }
 }
