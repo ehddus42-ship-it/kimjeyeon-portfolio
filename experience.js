@@ -2,20 +2,57 @@
   const gameList = document.querySelector('#game-list');
   if (gameList) {
     const featuredGames = [
-      { name: 'Palworld / 팰월드', mechanics: '팰 포획 · 거점 생산' },
-      { name: 'Valheim', mechanics: '협동 생존 · 건축' },
-      { name: 'Terraria', mechanics: '탐험 · 제작 · 보스 진행' },
-      { name: 'Core Keeper', mechanics: '채굴 · 제작 · 거점 성장' },
-      { name: "Don't Starve Together", mechanics: '협동 생존 · 자원 관리' },
-      { name: 'ARK: Survival Evolved', mechanics: '길들이기 · 거점 건설' },
+      { name: '블루 아카이브', mechanics: '수집형 전술 RPG · 캐릭터 육성' },
+      { name: '원신', mechanics: '오픈월드 액션 · 원소 반응 전투' },
+      { name: '소녀전선2: 망명', mechanics: '3D 턴제 전술 · 수집형 RPG' },
+      { name: '명일방주: 엔드필드', mechanics: '실시간 전략 · 기지 건설 · 액션 RPG' },
+      { name: '리버스: 1999', mechanics: '서사 중심 · 턴제 전략 수집형 RPG' },
+      { name: '이환', mechanics: '어반 오픈월드 · 수집형 액션 RPG' },
+    ];
+    const priorityGameNames = [
+      // 1군: 핵심 수집형 서브컬쳐 RPG
+      '블루 아카이브',
+      '원신',
+      '소녀전선2: 망명',
+      '명일방주: 엔드필드',
+      '리버스: 1999',
+      '이환',
+      '명일방주',
+      '월드 플리퍼',
+      '백야극광',
+      '무기미도',
+      // 2군: 서브컬쳐 라이브 · TCG · 로그라이크 · 마작
+      '이터널 리턴',
+      'Shadowverse: Worlds Beyond',
+      'Yu-Gi-Oh! Master Duel',
+      '동방광요야 ~ Lost Branch of Legend',
+      'Shadowverse',
+      '비비드 월드',
+      '작혼: 리치 마작',
+      // 3군: 서브컬쳐 인디 · 리듬 · 비주얼 노벨 · 팬게임
+      'Lobotomy Corporation',
+      'Muse Dash',
+      '썸썸 편의점',
+      '크로노 아크',
+      '동방야작식당 - Touhou Mystia\'s Izakaya',
+      'Novena Diabolos',
+      'Magical Girl Witch Trials',
+      'HoloCure - Save the Fans!',
+      '기적의 분식집',
+      'Doki Doki Literature Club',
     ];
     const getGameName = (card) => card.querySelector('h3')?.textContent.trim();
+    const getCardMap = () => new Map([...gameList.querySelectorAll('.game-card')].map(card => [getGameName(card), card]));
     const findFeaturedCards = () => {
-      const cards = new Map([...gameList.querySelectorAll('.game-card')].map(card => [getGameName(card), card]));
+      const cards = getCardMap();
       return featuredGames.map(game => ({ ...game, card: cards.get(game.name) })).filter(game => game.card);
     };
+    const findPriorityCards = () => {
+      const cards = getCardMap();
+      return priorityGameNames.map(name => cards.get(name)).filter(Boolean);
+    };
     if (gameList.dataset.gameLibrarySaved !== 'true') {
-      gameList.prepend(...findFeaturedCards().map(game => game.card));
+      gameList.prepend(...findPriorityCards());
     }
 
     const featuredSection = document.querySelector('.featured-play');
@@ -23,14 +60,16 @@
     const syncFeaturedGames = () => {
       if (!featuredList) return;
       const items = findFeaturedCards().flatMap(({ name, mechanics, card }) => {
-        const hours = card.querySelector('.game-details')?.textContent.match(/([\d,.]+)\s*시간/)?.[1];
-        if (!hours) return [];
+        const detailsText = card.querySelector('.game-details')?.textContent.trim() || '';
+        const hours = detailsText.match(/([\d,.]+)\s*시간/)?.[1];
+        const recordText = hours ? `${hours}시간` : detailsText.replace(/^플레이\s*기간\s*/, '').trim();
+        if (!recordText) return [];
         const item = document.createElement('li');
         const title = document.createElement('strong');
         const record = document.createElement('span');
         const detail = document.createElement('small');
         title.textContent = name;
-        record.textContent = `${hours}시간`;
+        record.textContent = recordText;
         detail.textContent = mechanics;
         item.append(title, record, detail);
         return [item];
