@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>김제연 — 이력서 (PDF)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+  <style>
+    :root {
+      --ink: #1f242b;
+      --graphite: #353c45;
+      --slate: #5c6470;
+      --muted: #7c8490;
+      --accent: #a34e36;
+      --accent-soft: #f5ebe7;
+      --cyan: #3b6e8c;
+      --paper: #ffffff;
+      --sidebar: #f6f4ee;
+      --surface-2: #f9f8f4;
+      --border: #e4e0d7;
+      --border-strong: #d4cec2;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e9e6de;
+      color: var(--graphite);
+      font-family: "Pretendard Variable", "Pretendard", "Malgun Gothic", "맑은 고딕", sans-serif;
+      font-size: 9pt;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
+    }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      margin: 12mm auto;
+      background: var(--paper);
+      box-shadow: 0 10px 30px rgba(31, 36, 43, 0.14);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 60mm 150mm;
+      border-top: 3.5px solid var(--accent);
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+      .sheet {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 7.5mm 5.5mm 6.5mm 6.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 4.6mm;
+    }
+
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 3.6mm;
+      padding-bottom: 4mm;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .photo-frame {
+      width: 20mm;
+      height: 26.5mm;
+      border-radius: 2.2mm;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #e7e4db;
+      flex-shrink: 0;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .profile-id {
+      min-width: 0;
+    }
+
+    .profile-role {
+      margin: 0 0 1mm;
+      font-size: 7.2pt;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .profile-en {
+      margin: 1mm 0 0;
+      font-size: 7pt;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    .side-section-title {
+      margin: 0 0 2.1mm;
+      font-size: 7.5pt;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 1.8mm;
+    }
+
+    .side-section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-strong);
+    }
+
+    .info-list {
+      margin: 0;
+      display: grid;
+      gap: 1.3mm;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 14.5mm 1fr;
+      gap: 1.5mm;
+      font-size: 7.4pt;
+      line-height: 1.38;
+    }
+
+    .info-row dt {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .info-row dd {
+      margin: 0;
+      color: var(--ink);
+      font-weight: 500;
+      word-break: keep-all;
+    }
+
+    .edu-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 2.3mm;
+    }
+
+    .edu-item strong {
+      display: block;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.32;
+      word-break: keep-all;
+    }
+
+    .edu-item span {
+      display: block;
+      font-size: 6.9pt;
+      color: var(--slate);
+      margin-top: 0.3mm;
+    }
+
+    .skill-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 1.8mm;
+    }
+
+    .skill-item {
+      font-size: 7.1pt;
+      line-height: 1.33;
+    }
+
+    .skill-item strong {
+      display: inline-block;
+      color: var(--ink);
+      font-weight: 700;
+      margin-right: 1mm;
+    }
+
+    .skill-item span {
+      color: var(--slate);
+      word-break: keep-all;
+    }
+
+    .play-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 1.35mm;
+    }
+
+    .play-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2mm;
+      font-size: 7.1pt;
+      line-height: 1.32;
+    }
+
+    .play-item .g-name {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .play-item .g-time {
+      color: var(--accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Main Column */
+    .main {
+      padding: 7.5mm 8mm 6.5mm 8mm;
+      display: flex;
+      flex-direction: column;
+      gap: 4.5mm;
+    }
+
+    .main-header {
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 3.4mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 4mm;
+    }
+
+    .eyebrow {
+      margin: 0 0 1mm;
+      font-size: 7.2pt;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .headline {
+      margin: 0;
+      font-size: 14.2pt;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+      line-height: 1.22;
+    }
+
+    .subline {
+      margin: 1.2mm 0 0;
+      font-size: 7.7pt;
+      color: var(--slate);
+      line-height: 1.38;
+      word-break: keep-all;
+    }
+
+    .header-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1mm;
+      flex-shrink: 0;
+    }
+
+    .header-badge {
+      font-size: 7pt;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.9mm 2.3mm;
+      border-radius: 1.2mm;
+      white-space: nowrap;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 2.5mm;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 10pt;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    .section-head h2::before {
+      content: "";
+      width: 2.4mm;
+      height: 2.4mm;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .section-head .section-note {
+      font-size: 7pt;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Project Cards */
+    .projects-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 3.6mm;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      border-radius: 2.4mm;
+      background: var(--paper);
+      padding: 3.8mm 4mm;
+      display: grid;
+      grid-template-columns: 47mm 1fr;
+      gap: 4mm;
+      align-items: center;
+    }
+
+    .project-card--featured {
+      border-color: rgba(163, 78, 54, 0.38);
+      background: linear-gradient(90deg, #fcfaf7 0%, #ffffff 40%);
+    }
+
+    .project-visual {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.4mm;
+    }
+
+    .shot-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9.8;
+      border-radius: 1.8mm;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #1a1d22;
+      position: relative;
+    }
+
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .shot-num {
+      position: absolute;
+      top: 1.3mm;
+      left: 1.3mm;
+      background: rgba(31, 36, 43, 0.84);
+      color: #ffffff;
+      font-size: 6.4pt;
+      font-weight: 800;
+      padding: 0.45mm 1.6mm;
+      border-radius: 1mm;
+      letter-spacing: 0.04em;
+    }
+
+    .shot-caption {
+      margin: 0;
+      font-size: 6.5pt;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .project-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2mm;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: 9.4pt;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .project-genre {
+      font-size: 7.1pt;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .project-period {
+      font-size: 6.9pt;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .project-link {
+      margin: 0.6mm 0 1.4mm;
+      font-size: 6.9pt;
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .project-bullets {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 1.1mm;
+    }
+
+    .project-bullets li {
+      font-size: 7.45pt;
+      line-height: 1.38;
+      color: var(--graphite);
+      display: grid;
+      grid-template-columns: 19.5mm 1fr;
+      gap: 1.6mm;
+      word-break: keep-all;
+    }
+
+    .project-bullets li strong {
+      color: var(--ink);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .project-tags {
+      margin-top: 2.2mm;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1mm;
+    }
+
+    .project-tags span {
+      font-size: 6.45pt;
+      font-weight: 700;
+      color: var(--slate);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 0.45mm 1.6mm;
+      border-radius: 1mm;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .project-card--featured .project-tags span:first-child {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: rgba(163, 78, 54, 0.25);
+    }
+
+    /* Footer */
+    .main-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 2.2mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 6.8pt;
+      color: var(--muted);
+    }
+
+    .main-footer strong {
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <article class="sheet" aria-label="김제연 이력서">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="profile-head">
+        <div class="photo-frame">
+          <img src="../profile-photo.png" alt="김제연 프로필 사진">
+        </div>
+        <div class="profile-id">
+          <p class="profile-role">게임 기획자</p>
+          <h1 class="profile-name">김제연</h1>
+          <p class="profile-en">KIM JE YEON</p>
+        </div>
+      </div>
+
+      <section>
+        <h2 class="side-section-title">기본 정보</h2>
+        <dl class="info-list">
+          <div class="info-row"><dt>생년월일</dt><dd>1998. 02. 07</dd></div>
+          <div class="info-row"><dt>전화번호</dt><dd>010. 9110. 2576</dd></div>
+          <div class="info-row"><dt>이메일</dt><dd>ehddus42@gmail.com</dd></div>
+          <div class="info-row"><dt>주소</dt><dd>서울 서초중앙로29길 28</dd></div>
+          <div class="info-row"><dt>병역</dt><dd>군필</dd></div>
+          <div class="info-row"><dt>희망 연봉</dt><dd>협의 후 결정</dd></div>
+          <div class="info-row"><dt>출근 가능</dt><dd>즉시 가능</dd></div>
+        </dl>
+      </section>
+
+      <section>
+        <h2 class="side-section-title">학력 · 교육</h2>
+        <ul class="edu-list">
+          <li class="edu-item">
+            <strong>강남대학교 · 국제지역학전공</strong>
+            <span>2017. 03 — 2023. 03 · 졸업</span>
+          </li>
+          <li class="edu-item">
+            <strong>AI 데이터 분석 기반 게임콘텐츠 제작자 양성</strong>
+            <span>2026. 06 — 2026. 12</span>
+          </li>
+          <li class="edu-item">
+            <strong>디벨로켓 · AI 기반 게임 리뷰데이터 분석 어플리케이션 개발 6기</strong>
+            <span>2026. 11 — 2026. 12</span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="side-section-title">활용 기술</h2>
+        <ul class="skill-list">
+          <li class="skill-item"><strong>MS Office</strong><span>데이터 테이블 설계·작성, PPT 기획서</span></li>
+          <li class="skill-item"><strong>Unity</strong><span>맵 배치·타일맵, 보스 씬 밸런스 튜닝, 기획 의도 직접 구현·버그 수정</span></li>
+          <li class="skill-item"><strong>Figma</strong><span>UI 와이어프레임, 레벨·보스 패턴 다이어그램, 퀘스트 플로우</span></li>
+          <li class="skill-item"><strong>Notion</strong><span>데일리 스크럼, 버그 트래킹 DB, 기획 위키·업무 보고</span></li>
+          <li class="skill-item"><strong>Obsidian</strong><span>레퍼런스 게임 분석 노트, 개인 위키·MD 초안</span></li>
+          <li class="skill-item"><strong>GitHub</strong><span>PR 머지·충돌 해결, 이슈 기반 버그·문서 버전 관리</span></li>
+          <li class="skill-item"><strong>AI 도구</strong><span>프로토타이핑, 밸런스 검증 툴·임시 리소스 제작, 리뷰 데이터 분석</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="side-section-title">주요 게임 경험</h2>
+        <ul class="play-list">
+          <li class="play-item"><span class="g-name">이터널 리턴</span><span class="g-time">3,954h</span></li>
+          <li class="play-item"><span class="g-name">Shadowverse: WB</span><span class="g-time">835h</span></li>
+          <li class="play-item"><span class="g-name">PUBG: BATTLEGROUNDS</span><span class="g-time">761h</span></li>
+          <li class="play-item"><span class="g-name">Rainbow Six Siege</span><span class="g-time">556h</span></li>
+          <li class="play-item"><span class="g-name">Palworld / 팰월드</span><span class="g-time">292h</span></li>
+          <li class="play-item"><span class="g-name">Last Epoch</span><span class="g-time">211h</span></li>
+          <li class="play-item"><span class="g-name">소녀전선2: 망명</span><span class="g-time">137h</span></li>
+          <li class="play-item"><span class="g-name">Yu-Gi-Oh! Master Duel</span><span class="g-time">129h</span></li>
+          <li class="play-item"><span class="g-name">Terraria</span><span class="g-time">123h</span></li>
+          <li class="play-item"><span class="g-name">아일렛 온라인 : 크래프트</span><span class="g-time">89h</span></li>
+          <li class="play-item"><span class="g-name">Valheim</span><span class="g-time">75h</span></li>
+          <li class="play-item"><span class="g-name">동방광요야</span><span class="g-time">68h</span></li>
+          <li class="play-item"><span class="g-name">Core Keeper</span><span class="g-time">62h</span></li>
+          <li class="play-item"><span class="g-name">Don't Starve Together</span><span class="g-time">60h</span></li>
+          <li class="play-item"><span class="g-name">Civilization VI</span><span class="g-time">57h</span></li>
+          <li class="play-item"><span class="g-name">Shadowverse</span><span class="g-time">51h</span></li>
+          <li class="play-item"><span class="g-name">비비드 월드</span><span class="g-time">49h</span></li>
+          <li class="play-item"><span class="g-name">작혼: 리치 마작</span><span class="g-time">47h</span></li>
+          <li class="play-item"><span class="g-name">Slay the Spire 2</span><span class="g-time">46h</span></li>
+          <li class="play-item"><span class="g-name">R.E.P.O.</span><span class="g-time">40h</span></li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="main-header">
+        <div>
+          <p class="eyebrow">RESUME · GAME CONTENT DESIGNER</p>
+          <p class="headline">매일 발전하고 학습하는 게임 기획자</p>
+          <p class="subline">목표를 맞추고 투명하게 소통하며, 플레이와 데이터로 검증해 팀에 안정감을 주는 기획자를 지향합니다.</p>
+        </div>
+        <div class="header-badges">
+          <span class="header-badge">콘텐츠 · 전투 · 레벨 기획</span>
+          <span class="header-badge">Unity 직접 구현 · 데이터 검증</span>
+        </div>
+      </header>
+
+      <section class="projects-wrap" aria-label="프로젝트 경험">
+        <div class="section-head">
+          <h2>프로젝트 경험</h2>
+          <span class="section-note">주요 게임 플레이 장면 · 담당 업무 및 성과</span>
+        </div>
+
+        <div class="project-list">
+          <!-- Project 01 -->
+          <article class="project-card project-card--featured">
+            <div class="project-visual">
+              <div class="shot-frame">
+                <img src="../assets/images/zerogate/gate-arcade.gif" alt="제로게이트: 헌터즈 인게임 전투 장면">
+                <span class="shot-num">01</span>
+              </div>
+              <p class="shot-caption">아케이드 게이트 인게임 전투</p>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-top">
+                  <h3 class="project-title">제로게이트: 헌터즈 <span class="project-genre">· 쿼터뷰 로그라이트 액션</span></h3>
+                  <span class="project-period">2026.10 — 12</span>
+                </div>
+                <a class="project-link" href="https://silsilkyw.itch.io/zerogate">https://silsilkyw.itch.io/zerogate</a>
+                <ul class="project-bullets">
+                  <li><strong>콘텐츠 기획</strong><span>레벨 디자인 문서, 메인 퀘스트·스토리, 튜토리얼 설계</span></li>
+                  <li><strong>데이터</strong><span>던전·몹·캐릭터·증강·튜토리얼 데이터 테이블 작성</span></li>
+                  <li><strong>전투 · 밸런스</strong><span>헌터 밸런스 패스, 보스 난이도 조정 및 예고 시인성 개선</span></li>
+                  <li><strong>QA · 구현</strong><span>CBT 세션별 KPI 로그 설계·집계, Claude Code로 Unity 직접 반영</span></li>
+                </ul>
+              </div>
+              <div class="project-tags">
+                <span>기업협약</span><span>PD · 전투 기획</span><span>레벨 디자인</span><span>CBT · KPI</span><span>Unity</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="project-card">
+            <div class="project-visual">
+              <div class="shot-frame">
+                <img src="../assets/images/symbion-gameplay.jpg" alt="심비온 변형된 드래곤 보스전 장면">
+                <span class="shot-num">02</span>
+              </div>
+              <p class="shot-caption">변형된 드래곤 보스전 플레이</p>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-top">
+                  <h3 class="project-title">심비온 (SYMBION) <span class="project-genre">· 액션 플랫포머 (5인 팀)</span></h3>
+                  <span class="project-period">2026.07 — 09</span>
+                </div>
+                <a class="project-link" href="https://mystia1.itch.io/symbion">https://mystia1.itch.io/symbion</a>
+                <ul class="project-bullets">
+                  <li><strong>팀장 · PM</strong><span>팀 일정 관리, 마케팅 총괄, 데이터 테이블 및 TC 작성</span></li>
+                  <li><strong>전투 · 시스템</strong><span>보스 패턴·스킬 기획, 보스 러시 구조 전환, 전투 시스템 구축</span></li>
+                  <li><strong>레벨 · QA</strong><span>스테이지 맵 배치, QA 총괄 및 스프라이트 시트 리소스 제작</span></li>
+                  <li><strong>itch.io 지표</strong><span>방문자 348 · 플레이 115 · 다운로드 21 (개편 후 일일 플레이 3.5배 반등)</span></li>
+                </ul>
+              </div>
+              <div class="project-tags">
+                <span>5인 팀</span><span>PD · PM</span><span>보스 기획</span><span>레벨 디자인</span><span>itch.io 출시</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="project-card">
+            <div class="project-visual">
+              <div class="shot-frame">
+                <img src="../assets/images/deicide/gameplay.webp" alt="Deicide Protocol 턴제 카드 전투 장면">
+                <span class="shot-num">03</span>
+              </div>
+              <p class="shot-caption">데우스 보스전 덱빌딩 전투 UI</p>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-top">
+                  <h3 class="project-title">Deicide Protocol <span class="project-genre">· 턴제 로그라이크 덱빌딩</span></h3>
+                  <span class="project-period">2026.11 — 진행</span>
+                </div>
+                <a class="project-link" href="https://mystia1.itch.io/deicide-protocol">https://mystia1.itch.io/deicide-protocol</a>
+                <ul class="project-bullets">
+                  <li><strong>1인 개발 · 리소스</strong><span>기획·구현 및 전체 리소스 직접 제작, itch.io 웹 라이브 운영</span></li>
+                  <li><strong>서버 · 업데이트</strong><span>Firebase 기반 비동기 서버 구축 실습, 레이드 메인 업데이트 및 밸런스 검증</span></li>
+                </ul>
+              </div>
+              <div class="project-tags">
+                <span>1인 프로젝트</span><span>비동기 서버</span><span>전체 리소스</span><span>메인 업데이트</span><span>웹 라이브</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 04 -->
+          <article class="project-card">
+            <div class="project-visual">
+              <div class="shot-frame">
+                <img src="../assets/images/kkami/stage-40.webp" alt="까미스트리밍 스테이지 49 인게임 플레이 장면">
+                <span class="shot-num">04</span>
+              </div>
+              <p class="shot-caption">스테이지 49 전투 및 방송 채팅 UI</p>
+            </div>
+            <div class="project-body">
+              <div>
+                <div class="project-top">
+                  <h3 class="project-title">까미스트리밍 <span class="project-genre">· 아이들러 클리커 (2인 팀)</span></h3>
+                  <span class="project-period">2026.05 — 07</span>
+                </div>
+                <ul class="project-bullets" style="margin-top:1.4mm;">
+                  <li><strong>팀장 · 시스템</strong><span>프로젝트 총괄(PD·PM), 핵심 클리커·방송 시스템 구축, 이미지 리소스 제작</span></li>
+                  <li><strong>데이터 · 밸런스</strong><span>재화·성장 데이터 테이블 작성, 스테이지 레벨 디자인 및 밸런스 설계</span></li>
+                </ul>
+              </div>
+              <div class="project-tags">
+                <span>2인 팀</span><span>PD · PM</span><span>시스템 기획</span><span>밸런스 · 데이터</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="main-footer">
+        <span><strong>김제연</strong> · 게임 기획자 이력서</span>
+        <span>상세 기획서 및 플레이 영상은 웹 포트폴리오와 첨부 문서에서 확인하실 수 있습니다.</span>
+      </footer>
+    </main>
+  </article>
+</body>
+</html>

@@ -2881,3 +2881,52 @@ body:has(#portfolio-grid .case-card) .portfolio-empty-note {
     height: 160px;
   }
 }
+
+/* PDF Document Quick Actions */
+.intro-block--with-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 20px;
+}
+
+.pdf-doc-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pdf-doc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.pdf-doc-btn:hover {
+  background: #8c402b;
+  border-color: #8c402b;
+  transform: translateY(-1px);
+}
+
+.pdf-doc-btn--ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.pdf-doc-btn--ghost:hover {
+  background: var(--surface-2);
+  border-color: var(--ink);
+}
