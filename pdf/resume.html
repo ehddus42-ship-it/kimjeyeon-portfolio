@@ -68,22 +68,6 @@
       }
     }
 
-    .certificate-sheet {
-      width: 210mm;
-      margin: 12mm auto;
-      padding: 12mm 17mm 14mm;
-      border-top: 3.5px solid var(--accent);
-      background: var(--paper);
-    }
-
-    @media print {
-      .certificate-sheet { break-before: page; margin: 0; }
-    }
-
-    .certificate-sheet h2 { margin: 1mm 0; color: var(--ink); font-size: 17pt; }
-    .certificate-sheet p { margin: 0 0 4mm; }
-    .certificate-sheet img { display: block; width: 100%; height: 226mm; object-fit: contain; }
-
     /* Left Sidebar */
     .sidebar {
       background: var(--sidebar);
@@ -216,11 +200,6 @@
       font-size: 6.9pt;
       color: var(--slate);
       margin-top: 0.3mm;
-    }
-
-    .award-certificate {
-      color: var(--accent);
-      margin-left: 1.3mm;
     }
 
     .skill-list {
@@ -614,7 +593,7 @@
         <div class="edu-item">
           <strong>한국모바일게임협회장상</strong>
           <span>2026 OX 팩토리 AI 게임제작 공모전</span>
-          <span><time datetime="2026-12-23">2026.12.23</time><a class="award-certificate" href="https://ehddus42-ship-it.github.io/kimjeyeon-portfolio/assets/images/portfolio/ox-factory-award.jpg">상장 보기 ↗</a></span>
+          <span><time datetime="2026-12-23">2026.12.23</time></span>
         </div>
       </section>
 
@@ -798,11 +777,5 @@
       </footer>
     </main>
   </article>
-  <section class="certificate-sheet" aria-labelledby="certificate-title">
-    <div class="eyebrow">김제연 · 이력서 · 수상 증빙</div>
-    <h2 id="certificate-title">한국모바일게임협회장상</h2>
-    <p>2026 OX 팩토리 AI 게임제작 공모전 · <time datetime="2026-12-23">2026.12.23</time></p>
-    <img src="../assets/images/portfolio/ox-factory-award.jpg" alt="2026 OX 팩토리 AI 게임제작 공모전 한국모바일게임협회장상 상장">
-  </section>
 </body>
 </html>

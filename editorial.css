@@ -2934,25 +2934,10 @@ body:has(#portfolio-grid .case-card) .portfolio-empty-note {
 .portfolio-print-author,
 #portfolio .portfolio-print-still { display: none; }
 
-.resume-award {
-  display: grid;
-  grid-template-columns: clamp(84px, 25vw, 156px) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(14px, 3vw, 24px);
-}
-
-.award-image img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-
 .award-copy { word-break: keep-all; overflow-wrap: anywhere; }
 .award-copy time { font-size: 13px; color: var(--slate); }
-.award-copy h3, .award-copy p { margin: 4px 0 0; }
-.award-copy h3, .award-copy strong { font-size: 19px; color: var(--ink); }
+.award-copy p { margin: 4px 0 0; }
+.award-copy strong { font-size: 19px; color: var(--ink); }
 .award-copy p { color: var(--graphite); }
 
 .resume-project-image {
