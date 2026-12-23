@@ -2930,3 +2930,83 @@ body:has(#portfolio-grid .case-card) .portfolio-empty-note {
   background: var(--surface-2);
   border-color: var(--ink);
 }
+
+.portfolio-print-author { display: none; }
+
+.portfolio-awards { margin-bottom: 18px; }
+
+.portfolio-award {
+  display: grid;
+  grid-template-columns: clamp(84px, 25vw, 156px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 3vw, 24px);
+}
+
+.award-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.award-copy { word-break: keep-all; overflow-wrap: anywhere; }
+.award-copy time { font-size: 13px; color: var(--slate); }
+.award-copy h3, .award-copy p { margin: 4px 0 0; }
+.award-copy h3, .award-copy strong { font-size: 19px; color: var(--ink); }
+.award-copy p { color: var(--graphite); }
+
+@page portfolio {
+  size: A4;
+  margin: 13mm 15mm;
+}
+
+@media print {
+  body:has(#portfolio.is-active):not(.is-cover-page) {
+    page: portfolio;
+    background: white;
+    print-color-adjust: exact;
+  }
+
+  body:has(#portfolio.is-active):not(.is-cover-page) .page-shell {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  body:has(#portfolio.is-active):not(.is-cover-page) .page-shell > :not(#portfolio),
+  #portfolio .pdf-doc-actions,
+  #portfolio .case-file,
+  #portfolio .image-insert-button,
+  #portfolio .card-reorder-handle,
+  #portfolio .edit-actions { display: none !important; }
+
+  #portfolio { margin: 0; animation: none; }
+  #portfolio .intro-block { padding: 0; margin-bottom: 5mm; }
+  #portfolio .page-title { font-size: 26pt; }
+  .portfolio-print-author {
+    display: block;
+    margin: 0 0 1mm;
+    color: var(--accent);
+    font-size: 10pt;
+    font-weight: 700;
+  }
+
+  #portfolio .portfolio-awards { margin: 0 0 4mm; padding: 4mm; break-inside: avoid; box-shadow: none; }
+  #portfolio .section-heading { margin-bottom: 3mm; }
+  .portfolio-award { grid-template-columns: 46mm minmax(0, 1fr); gap: 7mm; }
+
+  #portfolio .case-stack { gap: 2.6mm; }
+  #portfolio .case-card {
+    grid-template-columns: 37mm minmax(0, 1fr);
+    gap: 3.5mm;
+    padding: 2.5mm;
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  #portfolio .case-thumb { min-height: 0; }
+  #portfolio .case-copy h2 { font-size: 12pt; margin-bottom: 1mm; }
+  #portfolio .case-copy > p { font-size: 9.5pt; line-height: 1.4; }
+  #portfolio .case-link { margin-top: 1.5mm; font-size: 9pt; }
+}
