@@ -2931,11 +2931,10 @@ body:has(#portfolio-grid .case-card) .portfolio-empty-note {
   border-color: var(--ink);
 }
 
-.portfolio-print-author { display: none; }
+.portfolio-print-author,
+#portfolio .portfolio-print-still { display: none; }
 
-.portfolio-awards { margin-bottom: 18px; }
-
-.portfolio-award {
+.resume-award {
   display: grid;
   grid-template-columns: clamp(84px, 25vw, 156px) minmax(0, 1fr);
   align-items: center;
@@ -2956,12 +2955,44 @@ body:has(#portfolio-grid .case-card) .portfolio-empty-note {
 .award-copy h3, .award-copy strong { font-size: 19px; color: var(--ink); }
 .award-copy p { color: var(--graphite); }
 
+.resume-project-image {
+  display: block;
+  max-width: 420px;
+  margin-top: 14px;
+}
+
+.resume-project-image img,
+.project-showcase :is(video, img) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.project-showcase video { background: #080b10; object-fit: contain; }
+
+.more-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.project-showcase { scroll-margin-top: 96px; }
+.project-showcase h2 { margin: 0; }
+.project-showcase p { margin: 10px 0 0; color: var(--graphite); }
+.project-showcase .showcase-project-meta { margin: 3px 0 12px; font-size: 13px; color: var(--slate); }
+.portfolio-documents-title { margin: 36px 0 12px; }
+
 @page portfolio {
   size: A4;
   margin: 13mm 15mm;
 }
 
 @media print {
+  html:has(body:not(.is-cover-page) #portfolio.is-active) { background: white; }
+
   body:has(#portfolio.is-active):not(.is-cover-page) {
     page: portfolio;
     background: white;
@@ -2976,11 +3007,16 @@ body:has(#portfolio-grid .case-card) .portfolio-empty-note {
   }
 
   body:has(#portfolio.is-active):not(.is-cover-page) .page-shell > :not(#portfolio),
+  body:has(#portfolio.is-active):not(.is-cover-page) > .skip-link,
   #portfolio .pdf-doc-actions,
   #portfolio .case-file,
   #portfolio .image-insert-button,
   #portfolio .card-reorder-handle,
-  #portfolio .edit-actions { display: none !important; }
+  #portfolio .edit-actions,
+  #portfolio .visual-switch,
+  #portfolio .video-trigger,
+  #portfolio .turn-links button,
+  #portfolio video { display: none !important; }
 
   #portfolio { margin: 0; animation: none; }
   #portfolio .intro-block { padding: 0; margin-bottom: 5mm; }
@@ -2993,9 +3029,62 @@ body:has(#portfolio-grid .case-card) .portfolio-empty-note {
     font-weight: 700;
   }
 
-  #portfolio .portfolio-awards { margin: 0 0 4mm; padding: 4mm; break-inside: avoid; box-shadow: none; }
+  #portfolio .portfolio-print-still { display: block; }
+  #portfolio a.portfolio-print-still { display: inline-flex; }
+  #portfolio .work-section { padding: 0; }
   #portfolio .section-heading { margin-bottom: 3mm; }
-  .portfolio-award { grid-template-columns: 46mm minmax(0, 1fr); gap: 7mm; }
+  #portfolio .featured-project { grid-template-columns: 1fr 1fr; break-inside: avoid; }
+  #portfolio .feature-visual {
+    display: grid;
+    align-content: center;
+    gap: 2mm;
+    padding: 2mm;
+    min-height: 0;
+    aspect-ratio: auto;
+    background: var(--surface-2);
+  }
+  #portfolio .feature-visual img {
+    display: block !important;
+    position: static;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 5px;
+  }
+  #portfolio .feature-visual .visual-label { display: none; }
+  #portfolio .feature-copy { padding: 4mm; }
+  #portfolio .project-topline { margin-bottom: 2mm; }
+  #portfolio .feature-copy h3 { font-size: 17pt; margin: 0 0 2mm; }
+  #portfolio .feature-summary { font-size: 12pt; margin: 0 0 2mm; }
+  #portfolio .feature-detail { font-size: 9.5pt; line-height: 1.55; }
+  #portfolio .feature-copy .project-meta { padding-top: 2mm; gap: 1mm; }
+  #portfolio .feature-stats { margin-top: 2mm; }
+  #portfolio .feature-stats > div { padding-top: 2mm; }
+  #portfolio .feature-stats strong { font-size: 22pt; margin-bottom: 1mm; }
+  #portfolio .gate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; margin-top: 3mm; break-inside: avoid; }
+  #portfolio .gate-card { grid-column: auto; padding: 2.5mm; }
+  #portfolio .gate-index { margin-top: 2mm; }
+  #portfolio .gate-card h3 { font-size: 12pt; margin-block: 1.5mm; }
+  #portfolio .gate-card p { font-size: 9pt; line-height: 1.45; }
+  #portfolio .process-strip { break-inside: avoid; margin-top: 3mm; padding: 3mm; gap: 3mm; }
+  #portfolio .reference-list { margin-top: 1mm; padding: 0; border: 0; }
+  #portfolio .reference-list > div:not(:last-child) { display: none; }
+  #portfolio .reference-list > div:last-child { grid-template-columns: auto 1fr; gap: 2mm; padding: 0; }
+  #portfolio .reference-list :is(dt, dd) { font-size: 9pt; }
+  #portfolio .turnaround { break-before: page; margin: 0; padding: 4mm; }
+  #portfolio .turnaround-head { margin-bottom: 3mm; }
+  #portfolio .turnaround h2 { font-size: 17pt; }
+  #portfolio .turn-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2mm; }
+  #portfolio .turn-steps li { padding: 3mm; }
+  #portfolio .turn-steps :is(h3, .turn-quote) { font-size: 13pt; }
+  #portfolio .turn-number { font-size: 24pt; }
+  #portfolio .turn-foot { grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 3mm; }
+  #portfolio .turn-video img { width: 100%; height: 100%; object-fit: cover; }
+  #portfolio .turn-lesson { padding: 3mm; }
+  #portfolio .more-projects { grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 3mm; break-inside: avoid; }
+  #portfolio .project-showcase { padding: 3mm; }
+  #portfolio .project-showcase h2 { font-size: 14pt; }
+  #portfolio .project-showcase p { font-size: 9.5pt; }
+  #portfolio .portfolio-documents-title { break-before: page; margin: 0 0 4mm; }
 
   #portfolio .case-stack { gap: 2.6mm; }
   #portfolio .case-card {
